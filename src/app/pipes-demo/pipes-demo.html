@@ -1,0 +1,135 @@
+<main class="main-container">
+
+  <header>
+    <h1>Angular Pipes Showcase</h1>
+    <p>Advanced data formatting and transformation techniques</p>
+  </header>
+
+  <div class="grid-layout">
+
+    <section class="card">
+      <h3>📅 Date Pipe</h3>
+      <div class="pipe-desc">
+        Formats date values according to locale rules.
+      </div>
+
+      <p><b>Today</b> <span>{{ presentDate | date }}</span></p>
+      <p><b>Short</b> <span>{{ presentDate | date:'shortDate' }}</span></p>
+      <p><b>Full</b> <span>{{ presentDate | date:'fullDate' }}</span></p>
+      <p><b>Custom (M/dd)</b> <span>{{ presentDate | date:'M/dd/yyyy' }}</span></p>
+      <p><b>Time</b> <span>{{ presentDate | date:'shortTime' }}</span></p>
+    </section>
+
+    <section class="card">
+      <h3>⏳ Async Pipe</h3>
+      <div class="pipe-desc">
+        Automatically subscribes/unsubscribes to Observables.
+      </div>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <p style="justify-content: center; border: none; font-size: 0.9rem; color: #64748b;">Current Stream Time</p>
+        <h2 style="font-size: 2rem; color: var(--accent-color); margin: 0;">
+          {{ time$ | async | date:'mediumTime' }}
+        </h2>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>✂️ Slice Pipe</h3>
+      <div class="pipe-desc">
+        Returns a subset of an array or string.
+      </div>
+
+      <p><b>Original</b> <span>[Apple, Orange...]</span></p>
+      <p><b>Start(2)</b> <span>{{ fruits | slice:2 }}</span></p>
+      <p><b>Slice(1:4)</b> <span>{{ fruits | slice:1:4 }}</span></p>
+      <p><b>Last 2</b> <span>{{ fruits | slice:-2 }}</span></p>
+    </section>
+
+    <section class="card">
+      <h3>💰 Currency Pipe</h3>
+      <div class="pipe-desc">
+        Formats numbers as currency strings.
+      </div>
+
+      <p><b>USD</b> <span>{{ price | currency:'USD':'symbol' }}</span></p>
+      <p><b>INR</b> <span>{{ price | currency:'INR' }}</span></p>
+      <p><b>PHP</b> <span>{{ price | currency:'PHP' }}</span></p>
+    </section>
+
+    <section class="card">
+      <h3>🔢 Numeric Pipes</h3>
+      <div class="pipe-desc">
+        Decimal and Percent formatting.
+      </div>
+
+      <p><b>Raw</b> <span>{{ decimalNum1 }}</span></p>
+      <p><b>Fixed (1.0-1)</b> <span>{{ decimalNum1 | number:'1.0-1' }}</span></p>
+      <p><b>Percent</b> <span>{{ percentageNum | percent }}</span></p>
+    </section>
+
+    <section class="card" style="grid-row: span 2;">
+      <h3>🛠️ JSON Pipe</h3>
+      <div class="pipe-desc">
+        Converts objects to JSON strings. Perfect for debugging.
+      </div>
+      <pre>{{ configObject | json }}</pre>
+    </section>
+
+    <section class="card">
+      <h3>abc TitleCase Pipe</h3>
+      <div class="pipe-desc">
+        Capitalizes the first letter of each word.
+      </div>
+
+      <div style="background: #eee; padding: 10px; border-radius: 6px; font-size: 0.9rem;">
+        {{ titleText }}
+      </div>
+      <div style="margin-top: 10px; color: var(--primary-color); font-weight: 600;">
+        ⬇ becomes ⬇
+      </div>
+      <div style="margin-top: 10px; font-size: 1.1rem;">
+        {{ titleText | titlecase }}
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>🧠 Logic Pipes</h3>
+      <div class="pipe-desc">
+        KeyValue, Plural, and Select mappings.
+      </div>
+
+      <h4>KeyValue</h4>
+      <div class="kv-list">
+        <div *ngFor="let item of systemConfig | keyvalue" class="kv-item">
+          <span class="key">{{ item.key }}</span>
+          <span class="value">{{ item.value }}</span>
+        </div>
+      </div>
+
+      <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+      <h4>I18nPlural</h4>
+      <p>
+        Messages:
+        <span style="color: var(--secondary-color); font-weight: bold;">
+          {{ messages.length | i18nPlural: messageMapping }}
+        </span>
+      </p>
+
+      <h4>I18nSelect</h4>
+      <p>
+        Result:
+        <span style="color: var(--accent-color); font-weight: bold;">
+          {{ gender | i18nSelect: inviteMap }}
+        </span>
+      </p>
+    </section>
+
+  </div>
+
+  <div class="footer-name">
+    Jann Carl Dungo | Web Development Portfolio
+  </div>
+
+</main>
